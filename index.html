@@ -3,25 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Risma</title>
+<title>Happy Birthday Risma 🎂</title>
 <style>
-body{margin:0;font-family:Arial;background:#ffe6f0;text-align:center}
-h1{font-size:45px;color:#ff2e7e}
-.card{background:white;max-width:500px;margin:20px auto;padding:25px;border-radius:20px}
-button{background:#ff2e7e;color:white;border:none;padding:15px 25px;font-size:18px;border-radius:50px}
+*{color-scheme:light}
+body{margin:0;font-family:Arial,sans-serif;background:#ffdde9;text-align:center;overflow-x:hidden;color:#333}
+#cover{position:fixed;inset:0;background:#ff2e7e;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:99;color:white;padding:20px}
+#cover h1{font-size:40px}
+#cover button{background:white;color:#ff2e7e;border:none;padding:16px 30px;font-size:20px;border-radius:50px;font-weight:bold}
+.main{padding:30px 15px;display:none}
+h1{font-size:48px;color:#ff2e7e;margin:5px}
+.cake{font-size:110px;animation:loncat 1s infinite alternate}
+@keyframes loncat{from{transform:translateY(0)}to{transform:translateY(-15px)}}
+.card{background:white;max-width:520px;margin:20px auto;padding:25px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.btn{background:#ff2e7e;color:white;border:none;padding:16px 28px;font-size:19px;border-radius:50px;margin:8px}
+.balon{position:fixed;font-size:45px;z-index:1;animation:mabur 4s infinite alternate}
+@keyframes mabur{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-30px) rotate(5deg)}}
+#hadiah{display:none;font-size:20px;line-height:1.7;margin-top:15px}
+.foto{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid #ff2e7e}
 </style>
 </head>
 <body>
-<h2>Happy Birthday</h2>
-<h1>RISMA ❤️</h1>
-<p><b>16 Desember</b><br>Selamat ulang tahun ya!</p>
-<h1>🎂</h1>
-<div class="card">
-<p>Hai Risma,</p>
-<p>Semoga di umur baru ini kamu selalu sehat, bahagia, dan semua doa baikmu terkabul!</p>
-<p><b>- Dari aku -</b></p>
-<button onclick="alert('Happy Birthday Risma!')">Klik Aku 🎁</button>
+
+<div class="balon" style="left:5%;top:10%">🎈</div>
+<div class="balon" style="right:5%;top:15%">🎈</div>
+<div class="balon" style="left:10%;top:60%">🎁</div>
+<div class="balon" style="right:10%;top:60%">🎁</div>
+
+<div id="cover">
+  <div style="font-size:90px">💌</div>
+  <h1>Ada Surat Buat Risma!</h1>
+  <p>Klik amplop e kanggo mbukak ya...</p>
+  <button onclick="buka()">💌 BUKA SURAT</button>
 </div>
-<p>Dibuat spesial untuk Risma ❤️</p>
+
+<div class="main" id="main">
+  <p>🎉🎉🎉</p>
+  <h2>Happy Birthday</h2>
+  <h1>RISMA ❤️</h1>
+  <p><b>16 Desember</b><br>Selamat Ulang Tahun!</p>
+  <div class="cake">🎂</div>
+  <div class="card">
+    <p>Hai Risma sayang,</p>
+    <p>Hari ini hari spesial banget! Semoga di umur baru ini kamu selalu sehat, bahagia, rezeki lancar, makin cantik, makin sukses, dan semua impianmu tercapai satu-satu. Aamiin ✨</p>
+    <p>Terima kasih sudah jadi orang yang baik dan selalu bikin hari-hari jadi lebih seru!</p>
+    <p><b>- Dari aku yang sayang kamu -</b></p>
+    <button class="btn" onclick="kejutan()">🎁 KLIK HADIAH</button>
+    <button class="btn" style="background:#ff9f00" onclick="confetti()">🎉 CONFETTI</button>
+    <div id="hadiah">
+      🎉🎉🎉<br>
+      <b>SELAMAT ULANG TAHUN RISMA!</b><br>
+      Wish you all the best!<br>
+      Panjang umur, sehat selalu, bahagia selalu!<br>
+      Aku sayang kamu! ❤️❤️❤️<br>
+      🎂🍰🧁🎈🎁✨
+    </div>
+  </div>
+  <p>Dibuat spesial pake cinta untuk Risma ❤️</p>
+</div>
+
+<script>
+function buka(){
+  document.getElementById('cover').style.display='none';
+  document.getElementById('main').style.display='block';
+  confetti();
+}
+function kejutan(){
+  document.getElementById('hadiah').style.display='block';
+  alert('Happy Birthday Risma! I Love You ❤️');
+  confetti();
+}
+function confetti(){
+  let em=['🎉','🎈','✨','❤️','🎁','🌸'];
+  for(let i=0;i<60;i++){
+    let c=document.createElement('div');
+    c.innerHTML=em[Math.floor(Math.random()*em.length)];
+    c.style.position='fixed';
+    c.style.left=Math.random()*100+'vw';
+    c.style.top='-20px';
+    c.style.fontSize='28px';
+    c.style.zIndex='100';
+    document.body.appendChild(c);
+    let y=0;
+    let j=setInterval(()=>{y+=6;c.style.top=y+'px';if(y>window.innerHeight){clearInterval(j);c.remove();}},25);
+  }
+}
+</script>
 </body>
-</html>
+  </html>
