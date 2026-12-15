@@ -1,92 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Risma 🎂</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday, Risma ♡</title>
 <style>
-*{color-scheme:light}
-body{margin:0;font-family:Arial,sans-serif;background:#ffdde9;text-align:center;overflow-x:hidden;color:#333}
-#cover{position:fixed;inset:0;background:#ff2e7e;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:99;color:white;padding:20px}
-#cover h1{font-size:40px}
-#cover button{background:white;color:#ff2e7e;border:none;padding:16px 30px;font-size:20px;border-radius:50px;font-weight:bold}
-.main{padding:30px 15px;display:none}
-h1{font-size:48px;color:#ff2e7e;margin:5px}
-.cake{font-size:110px;animation:loncat 1s infinite alternate}
-@keyframes loncat{from{transform:translateY(0)}to{transform:translateY(-15px)}}
-.card{background:white;max-width:520px;margin:20px auto;padding:25px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.btn{background:#ff2e7e;color:white;border:none;padding:16px 28px;font-size:19px;border-radius:50px;margin:8px}
-.balon{position:fixed;font-size:45px;z-index:1;animation:mabur 4s infinite alternate}
-@keyframes mabur{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-30px) rotate(5deg)}}
-#hadiah{display:none;font-size:20px;line-height:1.7;margin-top:15px}
-.foto{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid #ff2e7e}
-</style>
-</head>
-<body>
-
-<div class="balon" style="left:5%;top:10%">🎈</div>
-<div class="balon" style="right:5%;top:15%">🎈</div>
-<div class="balon" style="left:10%;top:60%">🎁</div>
-<div class="balon" style="right:10%;top:60%">🎁</div>
-
-<div id="cover">
-  <div style="font-size:90px">💌</div>
-  <h1>Ada Surat Buat Risma!</h1>
-  <p>Klik amplop e kanggo mbukak ya...</p>
-  <button onclick="buka()">💌 BUKA SURAT</button>
+:root{--ink:#51433f;--muted:#9b8580;--rose:#c77f86;--cream:#fffaf5;--pink:#f8e8e5;--line:#ead8d1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit;cursor:pointer}.shell{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#f8e8e5 0,transparent 35%),radial-gradient(circle at 90% 90%,#f3e8dc 0,transparent 35%),var(--cream)}
+.card{width:min(720px,100%);min-height:620px;padding:clamp(28px,6vw,62px);background:#fffdf9;border:1px solid var(--line);box-shadow:0 20px 70px #80635b18;position:relative;overflow:hidden;text-align:center}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid #f0e2dc;pointer-events:none}
+.slide{display:none;position:relative;z-index:1;animation:fade .55s ease}.slide.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font:10px/1.8 Arial,sans-serif;letter-spacing:3px;color:var(--rose);text-transform:uppercase;margin:24px 0}
+h1{font-size:clamp(42px,8vw,72px);font-weight:400;line-height:1.05;margin:12px 0}h2{font-size:clamp(30px,6vw,48px);font-weight:400;line-height:1.15;margin:14px 0}h3{font-size:22px;font-weight:400}
+p{font-size:17px;line-height:1.85;color:#806f69;max-width:510px;margin:16px auto}.orn{color:var(--rose);font-size:24px;letter-spacing:7px;margin:24px}
+.btn{border:1px solid #d9b5b1;background:#fff8f6;color:#875d5e;padding:13px 23px;border-radius:2px;margin:18px 5px;letter-spacing:1px;font:11px Arial,sans-serif;text-transform:uppercase}.btn:hover{background:#f7e7e4}
+.small{font:10px Arial,sans-serif;letter-spacing:2px;color:#aa9992;margin-top:35px}
+.keypad{display:grid;grid-template-columns:repeat(3,58px);gap:8px;justify-content:center;margin:20px}.keypad button{height:46px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.display{letter-spacing:8px;font:18px Arial,sans-serif;color:var(--rose);min-height:28px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px auto;max-width:520px}.photo{aspect-ratio:1;background:linear-gradient(145deg,#f3dcd8,#f8eee5);display:grid;place-items:center;overflow:hidden;color:#a7837d;font:11px Arial,sans-serif;position:relative}.photo img{width:100%;height:100%;object-fit:cover}.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}.calendar{width:min(350px,100%);margin:24px auto;border:1px solid var(--line);padding:18px}.month{font-size:23px;margin:0 0 14px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font:12px Arial,sans-serif}.days span{padding:9px 0}.days .head{color:var(--rose);font-weight:bold}.special{background:#f4d9d7;border-radius:50%;color:#854f54;font-weight:bold}
+.progress{position:absolute;bottom:24px;left:0;right:0;z-index:2;font:10px Arial,sans-serif;letter-spacing:2px;color:#b19a93}
+@media(max-width:500px){.card{min-height:650px;padding:32px 20px}.gallery{gap:6px}.photo{font-size:9px}}
+</style></head>
+<body><main class="shell"><section class="card">
+<div class="slide active">
+<div class="orn">✦ ✧ ❀ ✧ ✦</div><div class="kicker">A little surprise for you</div>
+<p>hari istimewa seseorang yang istimewa</p><h1>Happy Birthday</h1><h2>Risma ♡</h2>
+<div class="orn">✧</div><p>Ada kejutan kecil yang sudah disiapkan khusus untuk merayakan hari spesialmu.</p>
+<button class="btn" onclick="go(1)">Mulai kejutan ↗</button><div class="small">DIBUAT DENGAN SEPENUH HATI · 16 DESEMBER 2026</div>
 </div>
-
-<div class="main" id="main">
-  <p>🎉🎉🎉</p>
-  <h2>Happy Birthday</h2>
-  <h1>RISMA ❤️</h1>
-  <p><b>16 Desember</b><br>Selamat Ulang Tahun!</p>
-  <div class="cake">🎂</div>
-  <div class="card">
-    <p>Hai Risma sayang,</p>
-    <p>Hari ini hari spesial banget! Semoga di umur baru ini kamu selalu sehat, bahagia, rezeki lancar, makin cantik, makin sukses, dan semua impianmu tercapai satu-satu. Aamiin ✨</p>
-    <p>Terima kasih sudah jadi orang yang baik dan selalu bikin hari-hari jadi lebih seru!</p>
-    <p><b>- Dari aku yang sayang kamu -</b></p>
-    <button class="btn" onclick="kejutan()">🎁 KLIK HADIAH</button>
-    <button class="btn" style="background:#ff9f00" onclick="confetti()">🎉 CONFETTI</button>
-    <div id="hadiah">
-      🎉🎉🎉<br>
-      <b>SELAMAT ULANG TAHUN RISMA!</b><br>
-      Wish you all the best!<br>
-      Panjang umur, sehat selalu, bahagia selalu!<br>
-      Aku sayang kamu! ❤️❤️❤️<br>
-      🎂🍰🧁🎈🎁✨
-    </div>
-  </div>
-  <p>Dibuat spesial pake cinta untuk Risma ❤️</p>
+<div class="slide"><div class="kicker">Before we continue</div><h2>Ada satu tanggal<br>yang perlu kamu ingat.</h2><p>Masukkan tanggal spesial untuk membuka kejutan berikutnya.</p><div class="kicker">THE SECRET DATE · H H B B T T T T</div><div class="display" id="display">— — — — — — — —</div>
+<div class="keypad" id="keys"></div><button class="btn" onclick="erase()">⌫ Hapus</button><button class="btn" onclick="resetCode()">Ulangi</button><p id="hint" style="font-size:13px"></p>
 </div>
-
+<div class="slide"><div class="kicker">Today is all about you</div><h2>Happy Birthday,<br>Risma ♡</h2><p>Semoga hari ini dipenuhi tawa, hal-hal sederhana yang membahagiakan, dan orang-orang yang tulus menyayangimu.</p><div class="orn">♡</div><p>Semoga semua doa baik menemukan jalannya untuk menjadi nyata.</p><button class="btn" onclick="go(3)">Lanjutkan cerita ↗</button>
+</div>
+<div class="slide"><div class="kicker">Love, in little frames</div><h2>Kenangan kecil<br>yang indah.</h2><p>Tambahkan foto-foto pilihanmu. Sentuh kotak untuk memilih foto dari perangkat.</p><div class="gallery">
+<label class="photo">Pilih foto 1<input type="file" accept="image/*" onchange="photo(this)"></label>
+<label class="photo">Pilih foto 2<input type="file" accept="image/*" onchange="photo(this)"></label>
+<label class="photo">Pilih foto 3<input type="file" accept="image/*" onchange="photo(this)"></label>
+</div><p>Setiap momen punya cerita kecilnya sendiri. ♡</p><button class="btn" onclick="go(4)">Menuju ucapan ↗</button>
+</div>
+<div class="slide"><div class="kicker">A note from my heart</div><h2>Sepucuk ucapan<br>untukmu.</h2><div class="orn">♡</div><h3>Selamat ulang tahun, Risma!</h3>
+<p>Semoga di usia yang baru ini, kamu selalu diberi kesehatan, kebahagiaan, dan ketenangan hati. Semoga setiap langkahmu dimudahkan, setiap impianmu didekatkan, dan setiap harimu dipenuhi alasan untuk bersyukur.</p>
+<p>Teruslah menjadi pribadi yang baik, berani mencoba hal baru, dan percaya pada dirimu sendiri. Kamu pantas mendapatkan banyak hal baik.</p><p><i>With warm wishes ♡</i></p><button class="btn" onclick="go(5)">Ada satu hal lagi ↗</button>
+</div>
+<div class="slide"><div class="kicker">A day worth celebrating</div><h2>Hari ketika<br>kamu hadir.</h2><p>Satu tanggal yang layak dirayakan setiap tahun.</p><div class="calendar"><div class="month">Desember 2026 ♡</div><div class="days" id="calendar"></div></div><p class="small">A SPECIAL DAY · 16.12.2026</p><button class="btn" onclick="go(6)">Lanjutkan ↗</button>
+</div>
+<div class="slide"><div class="kicker">Things to wish for you</div><h2>Semoga selalu ada<br>hal baik di depanmu.</h2><p>01 · Semoga sehat dan bahagia selalu.</p><p>02 · Semoga langkahmu dipenuhi kemudahan.</p><p>03 · Semoga cita-cita dan harapanmu tercapai satu per satu.</p><div class="orn">✿ ♡ ✿</div><button class="btn" onclick="go(7)">Ucapan terakhir ↗</button>
+</div>
+<div class="slide"><div class="kicker">One last thing I want to say</div><h2>Untuk Risma,<br>di hari istimewamu.</h2><p>Terima kasih sudah menjadi bagian dari dunia ini dan membawa warna dengan caramu sendiri. Semoga tahun ini menjadi bab yang penuh cerita baik, kesempatan baru, dan kebahagiaan yang tidak putus-putus.</p><p>Selamat ulang tahun, Risma. Semoga semua yang baik selalu menyertaimu. 🤍</p><div class="orn">with love ♡</div><button class="btn" onclick="go(0)">↶ Mulai dari awal</button><div class="small">DIBUAT KHUSUS UNTUK RISMA · 16.12.2026</div>
+</div>
+<div class="progress" id="progress">01 / 08</div>
+</section></main>
 <script>
-function buka(){
-  document.getElementById('cover').style.display='none';
-  document.getElementById('main').style.display='block';
-  confetti();
-}
-function kejutan(){
-  document.getElementById('hadiah').style.display='block';
-  alert('Happy Birthday Risma! I Love You ❤️');
-  confetti();
-}
-function confetti(){
-  let em=['🎉','🎈','✨','❤️','🎁','🌸'];
-  for(let i=0;i<60;i++){
-    let c=document.createElement('div');
-    c.innerHTML=em[Math.floor(Math.random()*em.length)];
-    c.style.position='fixed';
-    c.style.left=Math.random()*100+'vw';
-    c.style.top='-20px';
-    c.style.fontSize='28px';
-    c.style.zIndex='100';
-    document.body.appendChild(c);
-    let y=0;
-    let j=setInterval(()=>{y+=6;c.style.top=y+'px';if(y>window.innerHeight){clearInterval(j);c.remove();}},25);
-  }
-}
-</script>
-</body>
-  </html>
+let current=0,code='';
+const slides=[...document.querySelectorAll('.slide')];
+function go(n){current=n;slides.forEach((s,i)=>s.classList.toggle('active',i===n));document.getElementById('progress').textContent=String(n+1).padStart(2,'0')+' / 08';}
+const keys=document.getElementById('keys');
+'1234567890'.split('').forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{if(code.length<8)code+=k;update()};keys.appendChild(b)});
+function update(){document.getElementById('display').textContent=(code+'—'.repeat(8-code.length)).split('').join(' ')}
+function erase(){code=code.slice(0,-1);update()}
+function resetCode(){code='';update();document.getElementById('hint').textContent=''}
+function check(){if(code==='16122026'){go(2)}else{document.getElementById('hint').textContent='Belum tepat, coba sekali lagi ya.';code='';update()}}
+let enter=document.createElement('button');enter.textContent='Buka ♡';enter.style.gridColumn='span 3';enter.onclick=check;keys.appendChild(enter);
+function photo(input){if(!input.files||!input.files[0])return;let label=input.parentElement;let img=document.createElement('img');img.src=URL.createObjectURL(input.files[0]);label.innerHTML='';label.appendChild(img);label.appendChild(input)}
+const cal=document.getElementById('calendar');['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(x=>{let s=document.createElement('span');s.className='head';s.textContent=x;cal.appendChild(s)});
+for(let i=0;i<2;i++){let s=document.createElement('span');cal.appendChild(s)}
+for(let d=1;d<=31;d++){let s=document.createElement('span');s.textContent=d;if(d===16)s.className='special';cal.appendChild(s)}
+</script></body></html>
